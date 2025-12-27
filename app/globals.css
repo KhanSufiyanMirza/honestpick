@@ -3,13 +3,24 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Category Colors - Light Mode Defaults */
+  --color-fitness: #10b981; /* emerald-500 */
+  --color-beauty: #ec4899; /* pink-500 */
+  --color-pets: #f59e0b; /* amber-500 */
+  --color-wealth: #3b82f6; /* blue-500 */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  
+  /* Extend theme with category colors */
+  --color-fitness: var(--color-fitness);
+  --color-beauty: var(--color-beauty);
+  --color-pets: var(--color-pets);
+  --color-wealth: var(--color-wealth);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +33,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
