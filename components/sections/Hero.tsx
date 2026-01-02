@@ -1,4 +1,5 @@
 import { LucideIcon } from "lucide-react";
+import { HeroCTA } from "./HeroCTA";
 import { cn } from "@/lib/utils";
 
 interface HeroProps {
@@ -37,9 +38,11 @@ export function Hero({
                     {title}
                 </h1>
 
-                <p className="text-lg text-neutral-600 dark:text-neutral-300">
+                <p className="mb-8 text-lg font-medium text-neutral-600 dark:text-neutral-300">
                     {subtitle}
                 </p>
+
+                <HeroCTA themeColorVariable={themeColorVariable} />
             </div>
         </section>
     );

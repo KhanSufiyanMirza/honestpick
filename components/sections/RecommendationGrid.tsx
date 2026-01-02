@@ -23,6 +23,8 @@ export function RecommendationGrid({ items, categoryId, themeColorVariable }: Re
                     category={categoryId}
                     partnerId={partnerId}
                     themeColorVariable={themeColorVariable}
+                    whySelected={rec.whySelected}
+                    isEditorsPick={rec.isEditorsPick}
                 />
             ))}
         </div>

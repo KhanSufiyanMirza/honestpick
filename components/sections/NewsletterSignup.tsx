@@ -1,0 +1,61 @@
+"use client";
+
+import { useState } from "react";
+import { Mail, CheckCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface NewsletterSignupProps {
+    publicationName: string;
+    themeColorVariable: string;
+    className?: string;
+}
+
+export function NewsletterSignup({ publicationName, themeColorVariable, className }: NewsletterSignupProps) {
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        // In a real app, this would submit to an API
+        setIsSubmitted(true);
+    };
+
+    return (
+        <section className={cn("px-6 py-12 md:py-20", className)}>
+            <div className="mx-auto max-w-lg overflow-hidden rounded-2xl bg-neutral-900 p-8 text-center shadow-xl md:max-w-2xl dark:bg-neutral-800">
+                <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white">
+                    <Mail className="h-6 w-6" />
+                </div>
+
+                <h2 className="mb-3 text-2xl font-bold text-white">
+                    Join {publicationName}
+                </h2>
+                <p className="mb-8 text-neutral-400">
+                    Want more finds like this? Join our newsletter for one curated tip per week.
+                </p>
+
+                {isSubmitted ? (
+                    <div className="flex justify-center items-center gap-2 p-4 rounded-xl bg-white/5 text-emerald-400 font-medium animate-in fade-in zoom-in">
+                        <CheckCircle className="h-5 w-5" />
+                        <span>You&apos;re in! Check your inbox soon.</span>
+                    </div>
+                ) : (
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-3 md:flex-row">
+                        <input
+                            type="email"
+                            placeholder="Enter your email"
+                            required
+                            className="flex-1 rounded-xl bg-white/10 px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-white/20"
+                        />
+                        <button
+                            type="submit"
+                            style={{ backgroundColor: themeColorVariable }}
+                            className="rounded-xl px-6 py-3 font-bold text-white transition-opacity hover:opacity-90"
+                        >
+                            Join Free
+                        </button>
+                    </form>
+                )}
+            </div>
+        </section>
+    );
+}

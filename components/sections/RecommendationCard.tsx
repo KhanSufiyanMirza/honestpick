@@ -13,6 +13,8 @@ interface RecommendationCardProps {
     category: string;
     themeColorVariable: string; // e.g. 'var(--color-fitness)'
     partnerId?: string;
+    whySelected: string;
+    isEditorsPick?: boolean;
     className?: string;
 }
 
@@ -26,6 +28,8 @@ export function RecommendationCard({
     category,
     partnerId,
     themeColorVariable,
+    whySelected,
+    isEditorsPick,
     className,
 }: RecommendationCardProps) {
     return (
@@ -35,41 +39,61 @@ export function RecommendationCard({
                 className
             )}
         >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+            {isEditorsPick && (
+                <div
+                    className="absolute left-0 top-0 z-10 rounded-br-2xl px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm"
+                    style={{ backgroundColor: themeColorVariable }}
+                >
+                    Editor&apos;s Pick
+                </div>
+            )}
+
+            <div className="relative aspect-square w-full overflow-hidden bg-white">
                 <Image
                     src={image}
                     alt={title}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-contain transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
             </div>
 
-            <div className="flex flex-1 flex-col p-5">
-                <div className="mb-2 flex items-center gap-1">
-                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
-                        {rating}
-                    </span>
-                    <span className="text-sm text-neutral-500">({reviews})</span>
+            <div className="flex flex-1 flex-col p-6">
+                <div className="mb-3 flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                        <span className="text-sm font-bold text-neutral-800 dark:text-neutral-200">
+                            {rating}
+                        </span>
+                        <span className="text-xs text-neutral-400">({reviews.toLocaleString()})</span>
+                    </div>
                 </div>
 
-                <h3 className="mb-2 text-lg font-bold leading-tight text-neutral-900 dark:text-white">
+                <h3 className="mb-2 text-xl font-bold leading-tight text-neutral-900 dark:text-white">
                     {title}
                 </h3>
-                <p className="mb-4 flex-1 text-sm text-neutral-600 dark:text-neutral-400">
+                <p className="mb-6 text-sm text-neutral-600 dark:text-neutral-400">
                     {description}
                 </p>
+
+                <div className="mb-6 flex-1 rounded-xl bg-neutral-50 p-4 dark:bg-neutral-800/50">
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-400">Why It&apos;s On The List</p>
+                    <p className="text-sm font-medium italic text-neutral-800 dark:text-neutral-200 leading-relaxed">&ldquo;{whySelected}&rdquo;</p>
+                </div>
 
                 <Link
                     href={`/out?category=${category}&item=${id}${partnerId ? `&partner_id=${partnerId}` : ""}`}
                     style={{
-                        // We dynamically set the button background color using the category's theme color
-                        backgroundColor: themeColorVariable,
+                        backgroundColor: isEditorsPick ? themeColorVariable : undefined,
                     }}
-                    className="mt-auto flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
+                    className={cn(
+                        "mt-auto flex w-full items-center justify-center gap-2 rounded-xl border py-4 text-sm font-bold transition-all hover:opacity-90 active:scale-95",
+                        isEditorsPick
+                            ? "border-transparent text-white shadow-lg"
+                            : "border-neutral-200 bg-white text-neutral-900 shadow-sm hover:border-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:border-neutral-600"
+                    )}
                 >
-                    <span>Check Details</span>
+                    <span>Check Price & Availability</span>
                     <ExternalLink className="h-4 w-4" />
                 </Link>
             </div>

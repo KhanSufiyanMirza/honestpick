@@ -13,9 +13,14 @@ interface ValuePointsProps {
     className?: string;
 }
 
+// This section is repurprosed to "Our Selection Process" 
+// The actual content (icons/text) is passed via props/config, but we style it here.
 export function ValuePoints({ points, themeColorVariable, className }: ValuePointsProps) {
     return (
-        <section className={cn("px-6 py-12 md:py-24", className)}>
+        <section className={cn("px-6 py-12 md:py-20", className)}>
+            <div className="mx-auto max-w-lg mb-10 text-center">
+                <h2 className="text-2xl font-bold text-neutral-900 dark:text-white">How We Selected These</h2>
+            </div>
             <div className="mx-auto max-w-lg space-y-8 md:grid md:max-w-4xl md:grid-cols-3 md:gap-8 md:space-y-0 lg:max-w-6xl">
                 {points.map((point, idx) => {
                     // Dynamic Icon lookup
