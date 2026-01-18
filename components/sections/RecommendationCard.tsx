@@ -83,6 +83,8 @@ export function RecommendationCard({
 
                 <Link
                     href={`/out?category=${category}&item=${id}${partnerId ? `&partner_id=${partnerId}` : ""}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{
                         backgroundColor: isEditorsPick ? themeColorVariable : undefined,
                     }}

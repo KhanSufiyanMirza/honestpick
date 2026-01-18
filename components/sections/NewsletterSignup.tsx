@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Mail, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/lib/supabase";
 
 interface NewsletterSignupProps {
     publicationName: string;
@@ -12,11 +13,37 @@ interface NewsletterSignupProps {
 
 export function NewsletterSignup({ publicationName, themeColorVariable, className }: NewsletterSignupProps) {
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [email, setEmail] = useState("");
+    const [message, setMessage] = useState("");
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // In a real app, this would submit to an API
-        setIsSubmitted(true);
+        setIsLoading(true);
+        setMessage("");
+
+        try {
+            const { error } = await supabase
+                .from('newsletter_subscribers')
+                .insert({ email });
+
+            if (error) {
+                if (error.code === '23505') { // Unique violation
+                    setMessage("You're already subscribed!");
+                } else {
+                    setMessage("Something went wrong. Please try again.");
+                    console.error(error);
+                }
+                return;
+            }
+
+            setIsSubmitted(true);
+        } catch (error) {
+            setMessage("Something went wrong. Please try again.");
+            console.error(error);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -40,18 +67,25 @@ export function NewsletterSignup({ publicationName, themeColorVariable, classNam
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit} className="flex flex-col gap-3 md:flex-row">
-                        <input
-                            type="email"
-                            placeholder="Enter your email"
-                            required
-                            className="flex-1 rounded-xl bg-white/10 px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-white/20"
-                        />
+                        <div className="flex-1 flex flex-col gap-2">
+                            <input
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Enter your email"
+                                required
+                                disabled={isLoading}
+                                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-white/20 disabled:opacity-50"
+                            />
+                            {message && <p className="text-sm text-red-400 px-1">{message}</p>}
+                        </div>
                         <button
                             type="submit"
+                            disabled={isLoading}
                             style={{ backgroundColor: themeColorVariable }}
-                            className="rounded-xl px-6 py-3 font-bold text-white transition-opacity hover:opacity-90"
+                            className="h-[52px] rounded-xl px-6 font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-70 disabled:cursor-not-allowed whitespace-nowrap"
                         >
-                            Join Free
+                            {isLoading ? 'Joining...' : 'Join Free'}
                         </button>
                     </form>
                 )}
