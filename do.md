@@ -49,7 +49,7 @@ This is where you convert curiosity into clicks. **NO BRAND? NO PROBLEM.** Build
     *   Which flyer drop location generates scans?
     *   Which product on your page gets the most clicks?
     *   What's your overall scan-to-click conversion rate?
-*   **Pixel the Landing Page:** Install the **Facebook/Meta Pixel** and **Google Analytics** on your landing page. You can later create a "lookalike audience" of page visitors to run targeted digital ads, scaling what works.
+*   **Pixel the Landing Page:** Install the **Facebook/Meta Pixel** and **Vercel Analytics** on your landing page. You can later create a "lookalike audience" of page visitors to run targeted digital ads, scaling what works.
 
 ---
 
