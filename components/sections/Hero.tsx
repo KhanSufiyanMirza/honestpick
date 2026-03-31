@@ -26,7 +26,7 @@ export function Hero({
             <div className="relative mx-auto flex max-w-lg flex-col items-center text-center md:max-w-2xl lg:max-w-4xl">
                 <div
                     className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-opacity-10 backdrop-blur-sm md:h-20 md:w-20"
-                    style={{ backgroundColor: `${themeColorVariable}20` }} // 20% opacity of theme color
+                    style={{ backgroundColor: `color-mix(in srgb, ${themeColorVariable} 12%, transparent)` }}
                 >
                     <Icon
                         className="h-8 w-8 md:h-10 md:w-10"

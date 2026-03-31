@@ -31,7 +31,7 @@ export function ValuePoints({ points, themeColorVariable, className }: ValuePoin
                         <div key={idx} className="flex gap-4">
                             <div
                                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-opacity-10"
-                                style={{ backgroundColor: `${themeColorVariable}20` }}
+                                style={{ backgroundColor: `color-mix(in srgb, ${themeColorVariable} 12%, transparent)` }}
                             >
                                 <Icon
                                     className="h-6 w-6"
